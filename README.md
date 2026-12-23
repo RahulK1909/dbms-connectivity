@@ -1,8 +1,10 @@
-# NodeJS Practicals
+# DBMS Connectivity — Attendance System
 
-Node.js, Express and MySQL practical programs by Rahul K.
+Simple attendance system by Rahul K. Enter roll number, name, subject, total classes and attended classes; it calculates attendance percentage, eligibility (75% / 65% rules from `dbms/attendance.js`) and extra classes needed, and saves records.
 
-Live showcase: https://rahulk1909.github.io/dbms-connectivity/
+Live website: https://rahulk1909.github.io/dbms-connectivity/
+
+The live site runs in the browser and saves records in browser storage using the same fields as the MySQL `Attendance` table in `dbms/database.js`. The original Node.js + Express + MySQL version is in `dbms/app.js` and runs locally (see below).
 
 ## Programs
 
@@ -41,4 +43,4 @@ node dbms/database.js
 node dbms/app.js   # http://localhost:9000
 ```
 
-Note: GitHub Pages hosts only the static showcase page (`index.html`). The Node.js programs and MySQL database run on your own computer.
+Note: GitHub Pages cannot run Node.js or MySQL, so the live page is the browser version of the attendance system. The Node.js programs and MySQL database run on your own computer.

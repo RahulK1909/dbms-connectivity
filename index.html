@@ -3,51 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NodeJS Practicals — Rahul K</title>
+<title>Attendance System — DBMS Connectivity</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.6}
-  header{padding:56px 20px 36px;text-align:center;background:linear-gradient(135deg,#14532d,#0f172a)}
-  h1{font-size:2.4rem} h1 span{color:#4ade80}
-  header p{color:#94a3b8;margin-top:8px}
-  main{max-width:960px;margin:0 auto;padding:28px 20px 56px}
-  .note{background:#1e293b;border:1px solid #334155;border-left:4px solid #4ade80;border-radius:10px;padding:16px 18px;margin-bottom:28px;color:#cbd5e1}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-  .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:18px}
-  .card h2{font-size:1.05rem;color:#4ade80;margin-bottom:6px}
-  .card p{color:#94a3b8;font-size:.93rem;margin-bottom:12px}
-  .card a{color:#38bdf8;text-decoration:none;font-weight:600;font-size:.9rem}
-  .card a:hover{text-decoration:underline}
-  code{background:#0f172a;padding:2px 6px;border-radius:5px;color:#fbbf24;font-size:.88em}
-  footer{text-align:center;color:#64748b;padding:24px;font-size:.9rem}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.55}
+  header{padding:40px 20px 28px;text-align:center;background:linear-gradient(135deg,#312e81,#0f172a)}
+  h1{font-size:2.1rem} h1 span{color:#818cf8}
+  header p{color:#94a3b8;margin-top:6px}
+  main{max-width:900px;margin:0 auto;padding:24px 18px 56px}
+  .card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:22px;margin-bottom:20px}
+  .card h2{font-size:1.1rem;margin-bottom:16px;color:#a5b4fc}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:.88rem;color:#94a3b8;margin-bottom:5px}
+  input{width:100%;padding:11px 12px;border-radius:9px;border:1px solid #475569;background:#0f172a;color:#f1f5f9;font-size:1rem}
+  input:focus{outline:2px solid #6366f1;border-color:transparent}
+  button{cursor:pointer;border:0;border-radius:9px;padding:12px 20px;font-size:1rem;font-weight:650}
+  .primary{background:#6366f1;color:#fff;width:100%;margin-top:18px}
+  .primary:hover{background:#4f46e5}
+  .ghost{background:#334155;color:#e2e8f0;padding:8px 14px;font-size:.88rem}
+  .danger{background:#7f1d1d;color:#fecaca;padding:6px 11px;font-size:.83rem}
+  #result{display:none;text-align:center}
+  #result .pct{font-size:3rem;font-weight:800}
+  .badge{display:inline-block;padding:4px 14px;border-radius:999px;font-weight:700;font-size:.9rem;margin:6px 0}
+  .ok{background:#14532d;color:#86efac}.warn{background:#713f12;color:#fde68a}.bad{background:#7f1d1d;color:#fca5a5}
+  #msg{display:none;border-radius:9px;padding:11px 14px;margin-top:14px;font-size:.93rem}
+  .err{background:#7f1d1d;color:#fecaca}.good{background:#14532d;color:#bbf7d0}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .stat{flex:1;min-width:120px;background:#0f172a;border:1px solid #334155;border-radius:11px;padding:14px;text-align:center}
+  .stat b{font-size:1.5rem;display:block;color:#a5b4fc}
+  .stat span{font-size:.82rem;color:#94a3b8}
+  .tablewrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px}
+  th,td{padding:10px 9px;text-align:left;border-bottom:1px solid #334155}
+  th{color:#94a3b8;font-weight:600}
+  .empty{color:#64748b;text-align:center;padding:22px 0}
+  .rowhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  footer{text-align:center;color:#64748b;padding:22px;font-size:.88rem}
 </style>
 </head>
 <body>
 <header>
-  <h1>Node<span>JS</span> Practicals</h1>
-  <p>Node.js, Express and MySQL practical programs by Rahul K</p>
+  <h1>Attendance <span>System</span></h1>
+  <p>DBMS Connectivity · Node.js + MySQL practical, running as a simple web app</p>
 </header>
 <main>
-  <div class="note">
-    This page is a showcase of the practical programs in this repository. The programs themselves run locally with Node.js and MySQL:
-    run <code>npm install</code>, set your MySQL password with <code>DB_PASSWORD</code>, then run a file such as <code>node 1.js</code>.
-    The DBMS attendance app runs with <code>node dbms/app.js</code> at <code>http://localhost:9000</code>.
-  </div>
-  <div class="grid">
-    <div class="card"><h2>Practical 1 — Create Database</h2><p>Connects to MySQL using mysql2 and creates the B2 database.</p><a href="1.js">View 1.js</a></div>
-    <div class="card"><h2>Practical 2 — Create Table</h2><p>Creates a table in the B2 database.</p><a href="2.js">View 2.js</a></div>
-    <div class="card"><h2>Practical 3 — Insert Records</h2><p>Inserts student records into the Student table.</p><a href="3.js">View 3.js</a></div>
-    <div class="card"><h2>Practical 4 — Addition Form</h2><p>Express form that takes two numbers and shows their addition.</p><a href="4.JS">View 4.JS</a></div>
-    <div class="card"><h2>Practical 5 — Form with MySQL</h2><p>Express and body-parser form connected to MySQL.</p><a href="5.JS">View 5.JS</a></div>
-    <div class="card"><h2>Practical 6 — Display Students</h2><p>Express route that fetches and displays student records from MySQL.</p><a href="6.js">View 6.js</a></div>
-    <div class="card"><h2>Practical 7 — Registration Form</h2><p>Student registration form that saves data into MySQL.</p><a href="7.js">View 7.js</a></div>
-    <div class="card"><h2>Practical 8 — Multiplication Form</h2><p>Express form that multiplies two numbers.</p><a href="8.js">View 8.js</a></div>
-    <div class="card"><h2>Student Module</h2><p>A simple module that prints student name, roll number and percentage.</p><a href="student.js">View student.js</a></div>
-    <div class="card"><h2>DBMS — Attendance App</h2><p>Express + MySQL attendance management app with attendance percentage and eligibility calculation.</p><a href="dbms/app.js">View dbms/app.js</a></div>
-    <div class="card"><h2>DBMS — Database Setup</h2><p>Creates the AttendanceDB database and its tables.</p><a href="dbms/database.js">View dbms/database.js</a></div>
-    <div class="card"><h2>DBMS — Attendance Logic</h2><p>Calculates attendance percentage, eligibility and classes needed.</p><a href="dbms/attendance.js">View dbms/attendance.js</a></div>
-  </div>
+  <section class="card">
+    <h2>Calculate &amp; Save Attendance</h2>
+    <form id="form">
+      <div class="grid">
+        <div><label for="roll">Roll Number</label><input id="roll" type="number" min="1" step="1" required placeholder="e.g. 205"></div>
+        <div><label for="name">Student Name</label><input id="name" type="text" required placeholder="e.g. Rahul K"></div>
+        <div><label for="subject">Subject</label><input id="subject" type="text" required placeholder="e.g. DBMS"></div>
+        <div></div>
+        <div><label for="total">Total Classes</label><input id="total" type="number" min="1" step="1" required placeholder="e.g. 40"></div>
+        <div><label for="attended">Attended Classes</label><input id="attended" type="number" min="0" step="1" required placeholder="e.g. 32"></div>
+      </div>
+      <button class="primary" type="submit">Calculate Attendance</button>
+      <div id="msg"></div>
+    </form>
+  </section>
+
+  <section class="card" id="result">
+    <h2>Result</h2>
+    <div class="pct" id="rPct">0%</div>
+    <div><span class="badge" id="rBadge"></span></div>
+    <p id="rText" style="color:#cbd5e1"></p>
+  </section>
+
+  <section class="card">
+    <div class="rowhead">
+      <h2 style="margin:0">Saved Records</h2>
+      <button class="ghost" id="clearBtn" type="button">Clear All</button>
+    </div>
+    <div class="stats" style="margin-top:16px">
+      <div class="stat"><b id="sCount">0</b><span>Students</span></div>
+      <div class="stat"><b id="sAvg">—</b><span>Average %</span></div>
+      <div class="stat"><b id="sEligible">0</b><span>Eligible (≥75%)</span></div>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Roll</th><th>Name</th><th>Subject</th><th>Attended / Total</th><th>Percentage</th><th>Eligibility</th><th>Extra Classes Needed</th><th></th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p class="empty" id="empty">No records yet. Add a student above.</p>
+    </div>
+  </section>
 </main>
-<footer>NodeJS Practicals · Rahul K · KLE Technological University</footer>
+<footer>Attendance System · Rahul K · Records are saved in this browser</footer>
+<script>
+// Same calculation as dbms/attendance.js from the zip
+function calculateAttendance(totalClasses, attendedClasses) {
+  var percentage = (attendedClasses / totalClasses) * 100;
+  var eligibility;
+  if (percentage >= 75) eligibility = "Eligible";
+  else if (percentage >= 65) eligibility = "Condition required";
+  else eligibility = "Not eligible";
+  var additionalClasses = 0;
+  if (percentage < 75) {
+    additionalClasses = Math.ceil((75 * totalClasses - 100 * attendedClasses) / 25);
+  }
+  return { percentage: percentage, eligibility: eligibility, additionalClasses: additionalClasses };
+}
+
+// Browser database (AttendanceDB): same fields as the MySQL Attendance table
+var KEY = "AttendanceDB_records";
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+function save(records) { localStorage.setItem(KEY, JSON.stringify(records)); }
+
+var form = document.getElementById("form");
+var msg = document.getElementById("msg");
+function showMsg(text, ok) {
+  msg.textContent = text;
+  msg.className = ok ? "good" : "err";
+  msg.style.display = "block";
+}
+function badgeClass(e) { return e === "Eligible" ? "ok" : (e === "Condition required" ? "warn" : "bad"); }
+function esc(s) { return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+function render() {
+  var records = load().sort(function(a,b){ return a.roll - b.roll; });
+  var tbody = document.getElementById("tbody");
+  tbody.innerHTML = "";
+  document.getElementById("empty").style.display = records.length ? "none" : "block";
+  records.forEach(function(r) {
+    var tr = document.createElement("tr");
+    tr.innerHTML =
+      "<td>" + r.roll + "</td><td>" + esc(r.name) + "</td><td>" + esc(r.subject) + "</td>" +
+      "<td>" + r.attended_classes + " / " + r.total_classes + "</td>" +
+      "<td><b>" + r.percentage.toFixed(2) + "%</b></td>" +
+      '<td><span class="badge ' + badgeClass(r.eligibility) + '">' + esc(r.eligibility) + "</span></td>" +
+      "<td>" + r.additional_classes + "</td>" +
+      '<td><button class="danger" data-roll="' + r.roll + '">Delete</button></td>';
+    tbody.appendChild(tr);
+  });
+  document.getElementById("sCount").textContent = records.length;
+  document.getElementById("sAvg").textContent = records.length
+    ? (records.reduce(function(s,r){ return s + r.percentage; }, 0) / records.length).toFixed(1) + "%" : "—";
+  document.getElementById("sEligible").textContent =
+    records.filter(function(r){ return r.percentage >= 75; }).length;
+  tbody.querySelectorAll("button[data-roll]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      save(load().filter(function(r){ return r.roll !== Number(btn.dataset.roll); }));
+      render();
+    });
+  });
+}
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+  var roll = Number(document.getElementById("roll").value);
+  var name = document.getElementById("name").value.trim();
+  var subject = document.getElementById("subject").value.trim();
+  var total = Number(document.getElementById("total").value);
+  var attended = Number(document.getElementById("attended").value);
+
+  if (!Number.isInteger(roll) || roll <= 0 || !name || !subject) {
+    showMsg("Invalid student details.", false); return;
+  }
+  if (!Number.isInteger(total) || !Number.isInteger(attended) || total <= 0 || attended < 0 || attended > total) {
+    showMsg("Invalid classes! Attended classes cannot exceed total classes.", false); return;
+  }
+  var records = load();
+  if (records.some(function(r){ return r.roll === roll; })) {
+    showMsg("Roll number already exists!", false); return;
+  }
+
+  var result = calculateAttendance(total, attended);
+  records.push({
+    roll: roll, name: name, subject: subject,
+    total_classes: total, attended_classes: attended,
+    percentage: result.percentage, eligibility: result.eligibility,
+    additional_classes: result.additionalClasses
+  });
+  save(records);
+  render();
+
+  document.getElementById("result").style.display = "block";
+  document.getElementById("rPct").textContent = result.percentage.toFixed(2) + "%";
+  var badge = document.getElementById("rBadge");
+  badge.textContent = result.eligibility;
+  badge.className = "badge " + badgeClass(result.eligibility);
+  document.getElementById("rText").textContent =
+    name + " attended " + attended + " of " + total + " " + subject + " classes." +
+    (result.additionalClasses > 0
+      ? " Attend " + result.additionalClasses + " more class(es) in a row to reach 75%."
+      : " Attendance is at or above 75%.");
+  showMsg("Saved successfully.", true);
+  form.reset();
+});
+
+document.getElementById("clearBtn").addEventListener("click", function() {
+  if (load().length && confirm("Delete all attendance records?")) { save([]); render(); }
+});
+
+render();
+</script>
 </body>
 </html>
