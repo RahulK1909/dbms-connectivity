@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NodeJS Practicals — Rahul K</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.6}
+  header{padding:56px 20px 36px;text-align:center;background:linear-gradient(135deg,#14532d,#0f172a)}
+  h1{font-size:2.4rem} h1 span{color:#4ade80}
+  header p{color:#94a3b8;margin-top:8px}
+  main{max-width:960px;margin:0 auto;padding:28px 20px 56px}
+  .note{background:#1e293b;border:1px solid #334155;border-left:4px solid #4ade80;border-radius:10px;padding:16px 18px;margin-bottom:28px;color:#cbd5e1}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:18px}
+  .card h2{font-size:1.05rem;color:#4ade80;margin-bottom:6px}
+  .card p{color:#94a3b8;font-size:.93rem;margin-bottom:12px}
+  .card a{color:#38bdf8;text-decoration:none;font-weight:600;font-size:.9rem}
+  .card a:hover{text-decoration:underline}
+  code{background:#0f172a;padding:2px 6px;border-radius:5px;color:#fbbf24;font-size:.88em}
+  footer{text-align:center;color:#64748b;padding:24px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Node<span>JS</span> Practicals</h1>
+  <p>Node.js, Express and MySQL practical programs by Rahul K</p>
+</header>
+<main>
+  <div class="note">
+    This page is a showcase of the practical programs in this repository. The programs themselves run locally with Node.js and MySQL:
+    run <code>npm install</code>, set your MySQL password with <code>DB_PASSWORD</code>, then run a file such as <code>node 1.js</code>.
+    The DBMS attendance app runs with <code>node dbms/app.js</code> at <code>http://localhost:9000</code>.
+  </div>
+  <div class="grid">
+    <div class="card"><h2>Practical 1 — Create Database</h2><p>Connects to MySQL using mysql2 and creates the B2 database.</p><a href="1.js">View 1.js</a></div>
+    <div class="card"><h2>Practical 2 — Create Table</h2><p>Creates a table in the B2 database.</p><a href="2.js">View 2.js</a></div>
+    <div class="card"><h2>Practical 3 — Insert Records</h2><p>Inserts student records into the Student table.</p><a href="3.js">View 3.js</a></div>
+    <div class="card"><h2>Practical 4 — Addition Form</h2><p>Express form that takes two numbers and shows their addition.</p><a href="4.JS">View 4.JS</a></div>
+    <div class="card"><h2>Practical 5 — Form with MySQL</h2><p>Express and body-parser form connected to MySQL.</p><a href="5.JS">View 5.JS</a></div>
+    <div class="card"><h2>Practical 6 — Display Students</h2><p>Express route that fetches and displays student records from MySQL.</p><a href="6.js">View 6.js</a></div>
+    <div class="card"><h2>Practical 7 — Registration Form</h2><p>Student registration form that saves data into MySQL.</p><a href="7.js">View 7.js</a></div>
+    <div class="card"><h2>Practical 8 — Multiplication Form</h2><p>Express form that multiplies two numbers.</p><a href="8.js">View 8.js</a></div>
+    <div class="card"><h2>Student Module</h2><p>A simple module that prints student name, roll number and percentage.</p><a href="student.js">View student.js</a></div>
+    <div class="card"><h2>DBMS — Attendance App</h2><p>Express + MySQL attendance management app with attendance percentage and eligibility calculation.</p><a href="dbms/app.js">View dbms/app.js</a></div>
+    <div class="card"><h2>DBMS — Database Setup</h2><p>Creates the AttendanceDB database and its tables.</p><a href="dbms/database.js">View dbms/database.js</a></div>
+    <div class="card"><h2>DBMS — Attendance Logic</h2><p>Calculates attendance percentage, eligibility and classes needed.</p><a href="dbms/attendance.js">View dbms/attendance.js</a></div>
+  </div>
+</main>
+<footer>NodeJS Practicals · Rahul K · KLE Technological University</footer>
+</body>
+</html>
